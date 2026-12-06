@@ -51,12 +51,8 @@ Beyond his corporate roles, Thomas is an active angel investor, advisor, and the
 
 
 ## CVEs
-- [\[CVE-2024-6348\] Predictable seed generation after ECU reset](/projects/research-nissan_ecureset/)
-- [\[CVE-2024-6347\] Unauthorized access to ECU functionality](/projects/research-nissan_seed/)
-- [\[CVE-2021-29507\] Improper Input Validation leads to buffer overflow in dlt-daemon](/projects/research-dlt-daemon/)
-- [\[CVE-2020-26800\] Stack based buffer overflow while parsing JSON file in Aleth C++ Ethereum client](/projects/research-aleth/)
-- [\[CVE-2020-24807\] File Type Restriction Bypass in Socket.io-file NPM module](/projects/research-socketio_2/)
-- [\[CVE-2020-15779\] Path Traversal in Socket.io-file NPM module](/projects/research-socketio/)
+
+See the [CVE disclosures](/tags/cve/).
 
 ## Awards
 - [1st place in Car Hacking Village CTF - DEFCON33, DEF CON Car Hacking Village](/projects/research---chv_ctf_25/)

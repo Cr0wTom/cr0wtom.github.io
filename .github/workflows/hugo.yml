@@ -34,7 +34,7 @@ jobs:
           site="$RUNNER_TEMP/site"
           hugo --environment production --minify --gc --destination "$site"
 
-          for page in index.html 404.html contact/index.html projects/index.html sitemap.xml; do
+          for page in index.html 404.html contact/index.html projects/index.html tags/cve/index.html sitemap.xml; do
             if [[ ! -s "$site/$page" ]]; then
               echo "::error::The Pages artifact is missing $page."
               exit 1
@@ -44,6 +44,9 @@ jobs:
           # Preserve the old uppercase download URLs on the Linux runner.
           mkdir "$site/PGP"
           cp "$site/pgp/8AE2966C.txt" "$site/pgp/9C55296B.txt" "$site/PGP/"
+
+          # Keep subscriptions to the retired 0day tag feed working.
+          cp "$site/tags/cve/index.xml" "$site/tags/0day/index.xml"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
