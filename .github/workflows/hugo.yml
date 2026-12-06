@@ -1,4 +1,4 @@
-name: Publish website
+name: Build and publish website
 
 on:
   push:
@@ -17,28 +17,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out site files
+      - name: Check out Hugo source
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Package and verify the site
+      - name: Set up Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.125.0'
+          extended: true
+
+      - name: Build and verify the site
         shell: bash
         run: |
-          # This branch contains Hugo's generated output.
           site="$RUNNER_TEMP/site"
-          mkdir -p "$site"
-          git archive HEAD -- . \
-            ':(exclude,top).github' \
-            ':(exclude,top).gitignore' \
-            ':(exclude,top)pgp/_index.md' | tar -xf - -C "$site"
+          hugo --environment production --minify --gc --destination "$site"
 
-          if [[ ! -s "$site/index.html" ]]; then
-            echo '::error::The Pages artifact is missing index.html.'
-            exit 1
-          fi
+          for page in index.html 404.html contact/index.html projects/index.html sitemap.xml; do
+            if [[ ! -s "$site/$page" ]]; then
+              echo "::error::The Pages artifact is missing $page."
+              exit 1
+            fi
+          done
 
-          # Preserve the uppercase download URLs used on the contact page.
+          # Preserve the old uppercase download URLs on the Linux runner.
           mkdir "$site/PGP"
           cp "$site/pgp/8AE2966C.txt" "$site/pgp/9C55296B.txt" "$site/PGP/"
 
@@ -48,6 +51,7 @@ jobs:
           path: ${{ runner.temp }}/site
 
   deploy:
+    if: github.ref == 'refs/heads/master'
     permissions:
       pages: write
       id-token: write

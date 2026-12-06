@@ -1,0 +1,117 @@
+baseURL = "https://cr0wsplace.com/"
+languageCode = "en-us"
+theme = "hello-friend-ng"
+paginate = 20
+
+archetypeDir = "archetypes"
+contentDir   = "content"
+dataDir      = "data"
+layoutDir    = "layouts"
+publishDir   = "public"
+
+[services]
+  [services.googleAnalytics]
+    ID = 'G-ERQ255RVC6'
+
+[params]
+  dateform        = "Jan 2, 2006"
+  dateformShort   = "Jan 2"
+  dateformNum     = "2006-01-02"
+  dateformNumTime = "2006-01-02 15:04 -0700"
+
+  # Metadata mostly used in document's head
+  description = "Cr0w's Place, home of Thomas Sermpinis a.k.a. Cr0wTom."
+  keywords = "homepage, blog, science, informatics, hacking, pentesting"
+  images = [""]
+
+  # Directory name of your blog content (default is `content/posts`)
+  contentTypeName = "content/projects"
+  # Default theme "light" or "dark"
+  defaultTheme = "light"
+
+[languages]
+  [languages.en]
+    title = "Cr0w's Place"
+    copyright = "Thomas Sermpinis"
+    [languages.en.params]
+      readOtherPosts = "Read other posts"
+      subtitle = "Hacking for Donuts"
+      keywords = ""
+
+    [languages.en.params.logo]
+      logoText = "../../../Cr0w/Tom"
+      logoHomeLink = "/"
+    # or
+    #
+    # path = "/img/your-example-logo.svg"
+    # alt = "Your example logo alt text"
+
+# And you can even create generic menu
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name       = "About"
+    url        = "/about"
+  [[menu.main]]
+    identifier = "blog"
+    name = "Blog"
+    url = "https://cr0wsplace.wordpress.com"
+  [[menu.main]]
+    identifier = "projects"
+    name = "Projects"
+    url = "/projects"
+  [[menu.main]]
+    identifier = "resume"
+    name = "Résumé"
+    url = "https://drive.google.com/file/d/1NzYVViQmkhu5us37yt1L93jFPY0jwZQC/view?usp=share_link" 
+  [[menu.main]]
+    identifier = "labs"
+    name = "Labs"
+    url = "/labs"
+  [[menu.main]]
+    identifier = "talks"
+    name = "Talks"
+    url = "/tags/talks"
+  [[menu.main]]
+    identifier = "cves"
+    name = "CVEs"
+    url = "/tags/cve"
+  [[menu.main]]
+    identifier = "contact"
+    name = "Contact"
+    url = "/contact"
+
+  # Social icons
+
+  [[params.social]]
+    name = "email"
+    url  = "mailto:thomas.sermpinis@cr0wsplace.com"
+
+  [[params.social]]
+    name = "linkedin"
+    url  = "https://linkedin.com/in/thomas-sermpinis"
+
+  [[params.social]]
+    name = "X"
+    url  = "https://x.com/cr0wtom"
+
+  [[params.social]]
+    name = "mastodon"
+    url  = "https://infosec.exchange/@cr0wtom"
+    
+  [[params.social]]
+    name = "threads"
+    url  = "https://www.threads.com/@cr0wtom"
+    
+  [[params.social]]
+    name = "bluesky"
+    url  = "https://bsky.app/profile/cr0wtom.bsky.social"
+    
+  [[params.social]]
+    name = "youtube"
+    url  = "https://youtube.com/Cr0wsPlace"
+    
+  [[params.social]]
+    name = "github"
+    url  = "https://github.com/Cr0wTom"
+

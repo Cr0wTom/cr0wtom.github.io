@@ -1,0 +1,15 @@
+{{- range $path, $target := site.Data.legacy_redirects -}}
+    {{- $url := $target | absURL | htmlEscape -}}
+    {{- $html := printf `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page moved</title>
+  <link rel="canonical" href="%s">
+  <meta http-equiv="refresh" content="0; url=%s">
+</head>
+<body><a href="%s">Continue to the new page</a></body>
+</html>` $url $url $url -}}
+    {{- $page := resources.FromString (printf "%sindex.html" $path) $html -}}
+    {{- $page.Publish -}}
+{{- end -}}
