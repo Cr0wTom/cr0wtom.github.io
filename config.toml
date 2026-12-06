@@ -56,7 +56,19 @@ publishDir   = "public"
   [[menu.main]]
     identifier = "about"
     name       = "About"
-    url        = "/about"
+    url        = "/about/"
+  [[menu.main]]
+    identifier = "resume"
+    parent = "about"
+    name = "Résumé"
+    url = "https://drive.google.com/file/d/1NzYVViQmkhu5us37yt1L93jFPY0jwZQC/view?usp=share_link"
+    weight = 10
+  [[menu.main]]
+    identifier = "references"
+    parent = "about"
+    name = "References"
+    url = "/references/"
+    weight = 20
   [[menu.main]]
     identifier = "blog"
     name = "Blog"
@@ -101,10 +113,6 @@ publishDir   = "public"
     name = "CTFs & awards"
     url = "/projects/ctfs-and-awards/"
     weight = 60
-  [[menu.main]]
-    identifier = "resume"
-    name = "Résumé"
-    url = "https://drive.google.com/file/d/1NzYVViQmkhu5us37yt1L93jFPY0jwZQC/view?usp=share_link"
   [[menu.main]]
     identifier = "labs"
     name = "Labs"
