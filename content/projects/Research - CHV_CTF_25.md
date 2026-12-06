@@ -9,6 +9,7 @@ tags:
   - Automotive
   - CHV
   - CTF
+work-types: [ctfs-and-awards]
 ---
 
 {{< image src="/images/aux_ctf_25_2.JPG" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

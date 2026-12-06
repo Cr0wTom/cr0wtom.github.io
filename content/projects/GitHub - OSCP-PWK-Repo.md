@@ -5,6 +5,7 @@ images:
 tags:
   - GitHub
   - OSCP
+work-types: [open-source]
 ---
 
 {{< image src="/images/oscp.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

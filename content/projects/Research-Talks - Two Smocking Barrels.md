@@ -6,9 +6,9 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - Defcon
+work-types: [talks]
 ---
 
 {{< image src="/images/defcon32_cover.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

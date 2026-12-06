@@ -5,6 +5,7 @@ images:
 tags:
   - Academic
   - GitHub
+work-types: [open-source]
 ---
 
 SSL/TLS Certificate Authority Replacement through the Bitcoin Blockchain. The project was developed alongside the academic paper based on my Master's Thesis for Aristotle University of Thessaloniki.

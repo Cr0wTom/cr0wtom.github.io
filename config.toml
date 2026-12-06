@@ -9,6 +9,11 @@ dataDir      = "data"
 layoutDir    = "layouts"
 publishDir   = "public"
 
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  work_type = "work-types"
+
 [services]
   [services.googleAnalytics]
     ID = 'G-ERQ255RVC6'
@@ -57,25 +62,53 @@ publishDir   = "public"
     name = "Blog"
     url = "https://cr0wsplace.wordpress.com"
   [[menu.main]]
-    identifier = "projects"
-    name = "Projects"
-    url = "/projects"
+    identifier = "work"
+    name = "Work"
+    url = "/projects/"
+  [[menu.main]]
+    identifier = "all-work"
+    parent = "work"
+    name = "All work"
+    url = "/projects/"
+    weight = 10
+  [[menu.main]]
+    identifier = "publications"
+    parent = "work"
+    name = "Publications"
+    url = "/projects/publications/"
+    weight = 20
+  [[menu.main]]
+    identifier = "talks"
+    parent = "work"
+    name = "Talks"
+    url = "/tags/talks/"
+    weight = 30
+  [[menu.main]]
+    identifier = "cves"
+    parent = "work"
+    name = "CVEs"
+    url = "/tags/cve/"
+    weight = 40
+  [[menu.main]]
+    identifier = "open-source"
+    parent = "work"
+    name = "Open source"
+    url = "/projects/open-source/"
+    weight = 50
+  [[menu.main]]
+    identifier = "ctfs-and-awards"
+    parent = "work"
+    name = "CTFs & awards"
+    url = "/projects/ctfs-and-awards/"
+    weight = 60
   [[menu.main]]
     identifier = "resume"
     name = "Résumé"
-    url = "https://drive.google.com/file/d/1NzYVViQmkhu5us37yt1L93jFPY0jwZQC/view?usp=share_link" 
+    url = "https://drive.google.com/file/d/1NzYVViQmkhu5us37yt1L93jFPY0jwZQC/view?usp=share_link"
   [[menu.main]]
     identifier = "labs"
     name = "Labs"
     url = "/labs"
-  [[menu.main]]
-    identifier = "talks"
-    name = "Talks"
-    url = "/tags/talks"
-  [[menu.main]]
-    identifier = "cves"
-    name = "CVEs"
-    url = "/tags/cve"
   [[menu.main]]
     identifier = "contact"
     name = "Contact"

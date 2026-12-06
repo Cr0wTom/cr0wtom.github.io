@@ -4,6 +4,7 @@ date: 2020-09-07T16:56:46+01:00
 images:
 tags:
   - Certifications
+work-types: [credentials]
 ---
 
 {{< image src="/images/OSCE.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

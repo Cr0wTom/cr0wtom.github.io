@@ -6,7 +6,7 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
+work-types: [talks]
 ---
 
 {{< image src="/images/gdg.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

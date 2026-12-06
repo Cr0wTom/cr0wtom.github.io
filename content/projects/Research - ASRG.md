@@ -8,6 +8,7 @@ tags:
   - Research
   - Automotive
   - ASRG
+work-types: [talks]
 ---
 
 {{< image src="/images/ASRG_1.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

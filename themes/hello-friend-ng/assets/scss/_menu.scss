@@ -1,27 +1,24 @@
 .menu {
   z-index: 9999;
-  // Default
-  background: $light-background-header;
+  --menu-background: #{$light-background-header};
+  background: var(--menu-background);
+  text-align: left;
 
   @media (prefers-color-scheme: dark) {
-    background: $dark-background-header;
-  }
-
-  @media (prefers-color-scheme: light) {
-    background: $light-background-header;
+    --menu-background: #{$dark-background-header};
   }
 
   [data-theme=dark] & {
-    background: $dark-background-header;
+    --menu-background: #{$dark-background-header};
   }
 
   [data-theme=light] & {
-    background: $light-background-header;
+    --menu-background: #{$light-background-header};
   }
 
   @media #{$media-size-phone} {
     position: absolute;
-    top: 50px;
+    top: 100%;
     right: 0;
     border: none;
     margin: 0;
@@ -38,7 +35,7 @@
     font-size: 1rem;
     list-style: none;
 
-    li {
+    > li {
       margin: 0 12px;
     }
 
@@ -47,10 +44,77 @@
       align-items: flex-start;
       padding: 0;
 
-      li {
+      > li {
         margin: 0;
         padding: 5px;
       }
+
+      > .menu__branch {
+        padding-right: 2rem;
+      }
+    }
+  }
+
+  &__branch {
+    position: relative;
+    padding-right: 2rem;
+
+    > a {
+      line-height: 2rem;
+    }
+
+    @media #{$media-size-phone} {
+      width: 100%;
+    }
+  }
+
+  &__disclosure {
+    summary {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      @media #{$media-size-phone} {
+        top: 5px;
+      }
+    }
+
+    &[open] summary svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__children {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: max-content;
+    margin: 0;
+    padding: 0.35rem 0;
+    border-radius: 0.25rem;
+    background: var(--menu-background);
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+    list-style: none;
+
+    li a {
+      display: block;
+      padding: 0.45rem 0.85rem;
+    }
+
+    @media #{$media-size-phone} {
+      position: static;
+      padding: 0;
+      box-shadow: none;
     }
   }
 
@@ -61,9 +125,21 @@
     margin-left: 10px;
     cursor: pointer;
     display: none;
+    padding: 0;
+    margin-bottom: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
 
     @media #{$media-size-phone} {
-      display: block;
+      &:not([hidden]) {
+        display: block;
+      }
     }
   }
 

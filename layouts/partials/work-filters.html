@@ -1,0 +1,11 @@
+{{ $currentURL := .RelPermalink }}
+<nav class="work-filters" aria-label="Filter work">
+    <ul>
+        {{ range where site.Menus.main "Identifier" "work" }}
+            {{ range .Children }}
+                {{ $url := .URL | relLangURL }}
+                <li><a href="{{ $url }}"{{ if eq $url $currentURL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+            {{ end }}
+        {{ end }}
+    </ul>
+</nav>

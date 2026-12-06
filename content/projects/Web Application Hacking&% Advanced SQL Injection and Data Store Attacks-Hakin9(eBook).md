@@ -4,6 +4,7 @@ date: 2016-09-07T16:56:46+01:00
 images:
 tags:
   - Hakin9
+work-types: [publications]
 ---
 
 {{< image src="/images/eBook_SQL.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

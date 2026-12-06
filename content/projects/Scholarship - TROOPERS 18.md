@@ -4,6 +4,7 @@ date: 2018-02-07T16:56:46+01:00
 images:
 tags:
   - Awards
+work-types: [ctfs-and-awards]
 ---
 
 {{< image src="/images/Troopers18.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

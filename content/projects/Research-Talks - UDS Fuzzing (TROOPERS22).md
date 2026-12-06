@@ -6,9 +6,9 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - TROOPERS22
+work-types: [talks]
 ---
 
 {{< image src="/images/TROOPERS22.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

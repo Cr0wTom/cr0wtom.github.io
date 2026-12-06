@@ -7,6 +7,7 @@ tags:
   - blockchain
   - MSc
   - Research
+work-types: [publications]
 ---
 
 My masters thesis, supervised by Athena Vakali, was based on blockchain technologies with the title “PKI Decentralization Using Blockchain Technologies”.

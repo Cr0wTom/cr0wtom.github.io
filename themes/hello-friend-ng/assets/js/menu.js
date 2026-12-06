@@ -1,25 +1,26 @@
 // Mobile menu
 
 const menuTrigger = document.querySelector(".menu-trigger");
-const menu = document.querySelector(".menu");
-const mobileQuery = getComputedStyle(document.body).getPropertyValue(
-  "--phoneWidth"
-);
-const isMobile = () => window.matchMedia(mobileQuery).matches;
-const isMobileMenu = () => {
-  menuTrigger && menuTrigger.classList.toggle("hidden", !isMobile());
-  menu && menu.classList.toggle("hidden", isMobile());
-};
+const menu = document.getElementById("site-menu");
 
-isMobileMenu();
+if (menuTrigger && menu) {
+  const phoneWidth = getComputedStyle(document.body).getPropertyValue("--phoneWidth");
+  const mobileQuery = window.matchMedia(phoneWidth);
 
-menuTrigger &&
-  menuTrigger.addEventListener(
-    "click",
-    () => menu && menu.classList.toggle("hidden")
-  );
+  const syncMobileMenu = () => {
+    menuTrigger.hidden = !mobileQuery.matches;
+    menu.hidden = mobileQuery.matches;
+    menuTrigger.setAttribute("aria-expanded", "false");
+  };
 
-window.addEventListener("resize", isMobileMenu);
+  menuTrigger.addEventListener("click", () => {
+    menu.hidden = !menu.hidden;
+    menuTrigger.setAttribute("aria-expanded", String(!menu.hidden));
+  });
+
+  mobileQuery.addEventListener("change", syncMobileMenu);
+  syncMobileMenu();
+}
 
 const language = document.getElementsByTagName('html')[0].lang;
 const logo = document.querySelector(".logo__pathname");

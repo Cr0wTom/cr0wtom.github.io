@@ -6,13 +6,13 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - TROOPERS23
   - CCC
   - DeepSec
   - CACS
   - EKOPARTY
+work-types: [talks]
 ---
 
 {{< image src="/images/horror_stories_TR23.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

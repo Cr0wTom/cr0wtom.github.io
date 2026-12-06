@@ -6,7 +6,7 @@ tags:
   - Academic
   - blockchain
   - Research
-  - Talks
+work-types: [talks, publications]
 ---
 
 Conference talk and paper proceeding in the 4th Olympus International Conference on Supply Chains (14-15 September 2018, Katerini), on the topic "Traceability Decentralization in Supply Chain Management Using Blockchain Technologies". Co-author Christos Sermpinis.

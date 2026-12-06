@@ -7,6 +7,7 @@ tags:
   - GitHub
   - Security
   - Automotive
+work-types: [open-source]
 ---
 
 {{< image src="/images/doip.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

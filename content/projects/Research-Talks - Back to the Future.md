@@ -6,10 +6,10 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - Zer0Con
   - POCrew
+work-types: [talks]
 ---
 
 {{< image src="/images/zer0con.jpeg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

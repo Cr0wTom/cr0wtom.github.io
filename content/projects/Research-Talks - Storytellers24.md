@@ -6,8 +6,8 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - TROOPERS24
+work-types: [talks]
 ---
 
 {{< image src="/images/storytellers_24.jpeg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

@@ -7,6 +7,7 @@ tags:
   - blockchain
   - paper
   - Research
+work-types: [publications]
 ---
 
 {{< image src="/images/DeTRACT.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

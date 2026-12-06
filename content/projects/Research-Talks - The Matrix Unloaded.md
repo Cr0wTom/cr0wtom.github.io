@@ -6,10 +6,10 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - Off-By-One
   - Singapore
+work-types: [talks]
 ---
 
 {{< image src="/images/The Matrix Unloaded.gif" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

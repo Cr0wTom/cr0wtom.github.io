@@ -6,9 +6,9 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - TyphoonCon
+work-types: [talks]
 ---
 
 {{< image src="/images/typhooncon2024.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

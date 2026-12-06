@@ -6,6 +6,7 @@ tags:
   - Academic
   - BSc
   - Research
+work-types: [publications]
 ---
 
 My bachelors thesis, supervised by Dimitrios Folinas, was based on NFC and WMS technologies with the title “Integration of Near Field Communication into Warehouse Management Systems”.

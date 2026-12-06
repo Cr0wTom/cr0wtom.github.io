@@ -4,6 +4,7 @@ date: 2019-04-07T16:56:46+01:00
 images:
 tags:
   - GitHub
+work-types: [open-source]
 ---
 
 With this Magisk mod you can hear sound for both the speaker and the earpiece in stereo mod. Original module by acervenky for Mi 8, modified for Mix 3 by Nukeclears and for the Mi 9 by me.

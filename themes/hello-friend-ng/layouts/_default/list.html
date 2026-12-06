@@ -1,8 +1,30 @@
 {{ define "main" }}
-    {{ $paginator := .Paginate .RegularPages }}
+    {{ $pages := .RegularPages }}
+    {{ if and (eq .Kind "section") (eq .Section "projects") }}
+        {{ with site.GetPage "/cves" }}
+            {{ $pages = (union $pages .RegularPages).ByDate.Reverse }}
+        {{ end }}
+    {{ end }}
+    {{ $paginator := .Paginate $pages }}
+
+    {{ if eq $paginator.PageNumber 1 }}
+        {{ with .Params.legacy_pagination }}
+            {{ if gt (int .) $paginator.TotalPages }}
+                {{ $prefix := strings.TrimPrefix "/" $.RelPermalink }}
+                {{ range seq (add $paginator.TotalPages 1) (int .) }}
+                    {{ $path := printf "%spage/%d/" $prefix . }}
+                    {{ partial "publish-redirect.html" (dict "path" $path "target" $.Permalink) }}
+                {{ end }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
 
     <main class="posts">
         <h1>{{ .Title }}</h1>
+
+        {{ if .Params.work_archive }}
+            {{ partial "work-filters.html" . }}
+        {{ end }}
 
         {{ if .Content }}
             <div class="content">{{ .Content }}</div>

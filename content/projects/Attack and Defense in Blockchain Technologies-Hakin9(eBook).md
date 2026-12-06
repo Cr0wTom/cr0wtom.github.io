@@ -5,6 +5,7 @@ images:
 tags:
   - Hakin9
   - blockchain
+work-types: [publications]
 ---
 
 {{< image src="/images/eBook_blockchain.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

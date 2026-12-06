@@ -6,13 +6,13 @@ tags:
   - Academic
   - security
   - Research
-  - Talks
   - Automotive
   - Troopers24
   - ScapyCon
   - DEFCON
   - CHV
 
+work-types: [talks]
 ---
 
 {{< image src="/images/v2gEvil.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

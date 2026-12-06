@@ -4,6 +4,7 @@ date: 2018-04-07T16:56:46+01:00
 images:
 tags:
   - Hakin9
+work-types: [publications]
 ---
 
 {{< image src="/images/Blockchain_hakin9.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

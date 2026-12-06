@@ -4,6 +4,7 @@ date: 2019-04-07T16:56:46+01:00
 images:
 tags:
   - GitHub
+work-types: [open-source]
 ---
 
 I created a Magisk module that allows you to remap the dedicated Mi AI hardware button of the Xiaomi Mi 9 and Mi Mix 3 to any one of 15 user-selectable functions.

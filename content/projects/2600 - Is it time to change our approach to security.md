@@ -4,6 +4,7 @@ date: 2022-11-07T16:56:46+01:00
 images:
 tags:
   - 2600
+work-types: [publications]
 ---
 
 {{< image src="/images/2600_2.png" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

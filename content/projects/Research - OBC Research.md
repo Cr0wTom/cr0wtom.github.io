@@ -5,6 +5,7 @@ images:
 tags:
   - OBC
   - Research
+work-types: [publications]
 ---
 
 - Topic: **Vehicle On-Board Charging Security Scanner**

@@ -4,6 +4,7 @@ date: 2019-07-07T16:56:46+01:00
 images:
 tags:
   - 2600
+work-types: [publications]
 ---
 
 {{< image src="/images/2600_1.jpg" alt="Course" position="center" style="border-radius: 8px;" height="12" width="12" >}}

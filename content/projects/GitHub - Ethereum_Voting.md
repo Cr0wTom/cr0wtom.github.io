@@ -6,6 +6,7 @@ tags:
   - Academic
   - GitHub
   - blockchain
+work-types: [open-source]
 ---
 
 This is a project developed during my blockchain research in the Aristotle University of Thessaloniki. 
