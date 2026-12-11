@@ -1,0 +1,8 @@
+{{- if eq .Layout "labs" -}}
+  {{- with resources.Get "css/labs.css" | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end -}}
+  {{- with resources.Get "js/labs.js" | minify | fingerprint -}}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end -}}
+{{- end -}}

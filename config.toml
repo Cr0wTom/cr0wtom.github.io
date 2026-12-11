@@ -58,6 +58,12 @@ publishDir   = "public"
     name       = "About"
     url        = "/about/"
   [[menu.main]]
+    identifier = "about-overview"
+    parent = "about"
+    name = "About me"
+    url = "/about/"
+    weight = 5
+  [[menu.main]]
     identifier = "resume"
     parent = "about"
     name = "Résumé"

@@ -2,12 +2,11 @@
     <ul class="menu__inner">
         {{ $currentURL := .RelPermalink }}
         {{ range sort .Site.Menus.main ".Identifier" -}}
-            {{ $url := .URL | relLangURL }}
             {{ if .HasChildren }}
                 <li class="menu__branch">
-                    <a href="{{ $url }}"{{ if eq $url $currentURL }} aria-current="page"{{ end }}>{{ .Name }}</a>
                     <details class="menu__disclosure" name="main-menu-dropdowns">
-                        <summary aria-label="{{ .Name }} links">
+                        <summary>
+                            {{ .Name }}
                             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none">
                                 <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
@@ -21,6 +20,7 @@
                     </details>
                 </li>
             {{ else }}
+                {{ $url := .URL | relLangURL }}
                 <li><a href="{{ $url }}"{{ if eq $url $currentURL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
             {{ end }}
         {{- end }}
