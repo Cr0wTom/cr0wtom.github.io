@@ -1,5 +1,8 @@
+$media-size-compact-menu: "#{$media-size-phone}, (hover: none)";
+
 .menu {
   z-index: 9999;
+  --compactMenu: #{$media-size-compact-menu};
   --menu-background: #{$light-background-header};
   --menu-panel: #{$light-background};
   --menu-border: #{$light-border-color};
@@ -28,7 +31,7 @@
     --menu-highlight: #{$light-background-secondary};
   }
 
-  @media #{$media-size-phone} {
+  @media #{$media-size-compact-menu} {
     position: absolute;
     top: calc(100% + 0.35rem);
     right: 0.65rem;
@@ -58,7 +61,7 @@
       margin: 0 clamp(0.35rem, 1vw, 0.75rem);
     }
 
-    @media #{$media-size-phone} {
+    @media #{$media-size-compact-menu} {
       flex-direction: column;
       align-items: flex-start;
       padding: 0;
@@ -71,51 +74,58 @@
   }
 
   &__branch {
-    @media #{$media-size-phone} {
+    position: relative;
+
+    @media #{$media-size-compact-menu} {
       width: 100%;
     }
   }
 
-  &__disclosure {
-    position: relative;
+  &__branch > &__parent {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    padding: 0 0.375rem;
+    border-radius: 0.4rem;
+    -webkit-user-select: none;
+    user-select: none;
 
-    summary {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-height: 2rem;
-      padding: 0 0.375rem;
-      border-radius: 0.4rem;
-      list-style: none;
-      cursor: pointer;
+    &:hover,
+    &[aria-current="page"] {
+      background: var(--menu-highlight);
+      text-decoration: none;
+    }
 
-      &:hover {
-        background: var(--menu-highlight);
-      }
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
 
-      &:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
-      }
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      @media #{$media-size-phone} {
-        justify-content: space-between;
-        min-height: 2.75rem;
-        padding-inline: 0.65rem;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        svg {
-          transition: transform 140ms ease;
-        }
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 140ms ease;
       }
     }
 
-    &[open] summary {
+    @media #{$media-size-compact-menu} {
+      min-height: 2.75rem;
+      padding-inline: 0.65rem;
+
+      svg {
+        display: none;
+      }
+    }
+  }
+
+  .menu__branch--open,
+  &:not(.menu--interactive) .menu__branch:hover,
+  &:not(.menu--interactive) .menu__branch:focus-within {
+    > .menu__children {
+      display: block;
+    }
+
+    > .menu__parent {
       background: var(--menu-highlight);
 
       svg {
@@ -130,6 +140,7 @@
   }
 
   &__children {
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
@@ -160,7 +171,8 @@
       }
     }
 
-    @media #{$media-size-phone} {
+    @media #{$media-size-compact-menu} {
+      display: block;
       position: static;
       margin-top: 0.25rem;
       border-radius: 0.5rem;
@@ -187,7 +199,7 @@
       outline-offset: 3px;
     }
 
-    @media #{$media-size-phone} {
+    @media #{$media-size-compact-menu} {
       &:not([hidden]) {
         display: block;
       }
