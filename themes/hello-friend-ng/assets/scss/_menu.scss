@@ -55,7 +55,7 @@
     list-style: none;
 
     > li {
-      margin: 0 12px;
+      margin: 0 clamp(0.35rem, 1vw, 0.75rem);
     }
 
     @media #{$media-size-phone} {
@@ -71,27 +71,20 @@
   }
 
   &__branch {
-    position: relative;
-    padding-right: 2.375rem;
-
-    > a {
-      line-height: 2rem;
-    }
-
     @media #{$media-size-phone} {
       width: 100%;
     }
   }
 
   &__disclosure {
+    position: relative;
+
     summary {
-      position: absolute;
-      top: 0;
-      right: 0;
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 2rem;
+      padding: 0 0.375rem;
       border-radius: 0.4rem;
       list-style: none;
       cursor: pointer;
@@ -110,7 +103,9 @@
       }
 
       @media #{$media-size-phone} {
-        top: 5px;
+        justify-content: space-between;
+        min-height: 2.75rem;
+        padding-inline: 0.65rem;
       }
 
       @media (prefers-reduced-motion: no-preference) {
@@ -136,7 +131,7 @@
 
   &__children {
     position: absolute;
-    top: calc(100% + 1.5rem);
+    top: 100%;
     left: 0;
     min-width: 11rem;
     margin: 0;

@@ -1,0 +1,49 @@
+{{ define "body" }}
+  <body class="labs-page">
+{{ end }}
+
+{{ define "main" }}
+  {{ $contact := .Params.contact }}
+  <main class="labs">
+    <section class="labs-hero" aria-labelledby="labs-title">
+      <div class="labs-hero-copy">
+        <p class="labs-label">{{ .Params.label }}</p>
+        <h1 id="labs-title">{{ .Params.headline }}</h1>
+        <div class="labs-intro">{{ .Content }}</div>
+        <div class="labs-actions">
+          <a class="labs-button" href="#labs-contact">{{ .Params.project_action }} <span aria-hidden="true">→</span></a>
+          <a class="labs-link" href="#labs-services">{{ .Params.services_action }} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      {{ with .Params.photos }}
+        <div class="labs-slideshow">
+          {{ range $index, $photo := . }}
+            <img class="labs-photo{{ with $photo.crop }} labs-photo--{{ . }}{{ end }}"
+              src="{{ $photo.image | relURL }}" alt="{{ $photo.alt }}" decoding="async"
+              data-labs-slide{{ if $index }} aria-hidden="true" fetchpriority="low"{{ end }}>
+          {{ end }}
+        </div>
+      {{ end }}
+    </section>
+
+    <section class="labs-services" id="labs-services" aria-labelledby="labs-services-title">
+      <h2 id="labs-services-title">{{ .Params.services_heading }}</h2>
+      <ul class="labs-services-list" role="list">
+        {{ range .Params.services }}
+          <li>
+            <h3>{{ .title }}</h3>
+            <p>{{ .description }}</p>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+
+    <section class="labs-contact" id="labs-contact" aria-labelledby="labs-contact-title">
+      <h2 id="labs-contact-title">{{ $contact.heading }}</h2>
+      <div class="labs-actions">
+        <a class="labs-button" href="{{ $contact.url | relURL }}">{{ $contact.label }} <span aria-hidden="true">→</span></a>
+        <a class="labs-button" href="{{ $contact.appointment_url }}">{{ $contact.appointment_label }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+{{ end }}

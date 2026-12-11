@@ -6,7 +6,36 @@ const menu = document.getElementById("site-menu");
 if (menuTrigger && menu) {
   const phoneWidth = getComputedStyle(document.body).getPropertyValue("--phoneWidth");
   const mobileQuery = window.matchMedia(phoneWidth);
+  const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
   const openDropdown = () => menu.querySelector(".menu__disclosure[open]");
+
+  for (const dropdown of menu.querySelectorAll(".menu__disclosure")) {
+    const summary = dropdown.querySelector("summary");
+    let openedByHover = false;
+
+    dropdown.addEventListener("pointerenter", ({ pointerType }) => {
+      if (mobileQuery.matches || !hoverQuery.matches || pointerType === "touch" || dropdown.open) return;
+
+      openedByHover = true;
+      dropdown.open = true;
+    });
+
+    dropdown.addEventListener("pointerleave", () => {
+      if (openedByHover && !dropdown.contains(document.activeElement)) dropdown.open = false;
+      openedByHover = false;
+    });
+
+    summary.addEventListener("click", (event) => {
+      // Keep a hovered menu open when its label is clicked.
+      if (openedByHover && dropdown.open && event.detail > 0) event.preventDefault();
+      openedByHover = false;
+    });
+
+    dropdown.addEventListener("focusout", ({ relatedTarget }) => {
+      // Collapsing an inline menu on focus loss can move the next touch target before click.
+      if (!mobileQuery.matches && !openedByHover && !dropdown.contains(relatedTarget)) dropdown.open = false;
+    });
+  }
 
   const setMobileMenuOpen = (open) => {
     menu.hidden = mobileQuery.matches && !open;
