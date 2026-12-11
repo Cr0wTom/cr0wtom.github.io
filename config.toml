@@ -58,12 +58,6 @@ publishDir   = "public"
     name       = "About"
     url        = "/about/"
   [[menu.main]]
-    identifier = "about-overview"
-    parent = "about"
-    name = "About me"
-    url = "/about/"
-    weight = 5
-  [[menu.main]]
     identifier = "resume"
     parent = "about"
     name = "Résumé"
@@ -83,12 +77,6 @@ publishDir   = "public"
     identifier = "work"
     name = "Work"
     url = "/projects/"
-  [[menu.main]]
-    identifier = "all-work"
-    parent = "work"
-    name = "All work"
-    url = "/projects/"
-    weight = 10
   [[menu.main]]
     identifier = "publications"
     parent = "work"
